@@ -1,0 +1,16 @@
+# docker-compose.yml
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blog_app_image_flask
+    container_name: flask_blog
+    ports:
+      - "5005:5000"   # host:container
+    volumes:
+      - .:/app        # why: live-reload your local files inside the container
+    environment:
+      FLASK_DEBUG: "1"
