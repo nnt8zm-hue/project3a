@@ -1,0 +1,51 @@
+<!-- templates/index.html -->
+{% extends 'base.html' %}
+{% block content %}
+  <form method="post" class="card">
+    <div class="grid">
+      <label>
+        <span>Stock Symbol</span>
+        <select name="symbol" required>
+          {% for sym, label in symbols %}
+            <option value="{{ sym }}" {% if params and params.get('symbol') == sym %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        <span>Series</span>
+        <select name="series">
+          <option value="daily" {% if not params or params.get('series') == 'daily' %}selected{% endif %}>Daily</option>
+          <option value="weekly" {% if params and params.get('series') == 'weekly' %}selected{% endif %}>Weekly</option>
+          <option value="monthly" {% if params and params.get('series') == 'monthly' %}selected{% endif %}>Monthly</option>
+        </select>
+      </label>
+      <label>
+        <span>Chart Type</span>
+        <select name="chart_type">
+          <option value="line" {% if not params or params.get('chart_type') == 'line' %}selected{% endif %}>Line</option>
+          <option value="bar" {% if params and params.get('chart_type') == 'bar' %}selected{% endif %}>Bar</option>
+        </select>
+      </label>
+      <label>
+        <span>Start Date</span>
+        <input type="date" name="start_date" value="{{ params.get('start_date') if params else '' }}"/>
+      </label>
+      <label>
+        <span>End Date</span>
+        <input type="date" name="end_date" value="{{ params.get('end_date') if params else '' }}"/>
+      </label>
+    </div>
+    <div class="actions">
+      <button type="submit">Generate Chart</button>
+    </div>
+    {% if not api_key_present %}
+      <p class="hint">⚠️ Set <code>ALPHAVANTAGE_API_KEY</code> in <code>.env</code> before generating charts.</p>
+    {% endif %}
+  </form>
+
+  {% if svg %}
+    <div class="card chart">
+      <div class="svg-wrapper">{{ svg|safe }}</div>
+    </div>
+  {% endif %}
+{% endblock %}
